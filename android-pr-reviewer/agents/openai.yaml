@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android PR Reviewer"
+  short_description: "Review Android Kotlin PRs with plain Thai comments"
+  default_prompt: "Use $android-pr-reviewer to review this Android Kotlin Bitbucket PR diff in plain Thai without editing code, suggesting fixes, or showing Rule IDs."
