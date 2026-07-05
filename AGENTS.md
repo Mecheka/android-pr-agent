@@ -36,3 +36,17 @@ This working directory does not include Git history, so no repository-specific c
 ## Security & Configuration Tips
 
 Use `android-pr-reviewer/.env.example` as the template for local credentials. Keep `.env` files local and avoid pasting secrets into Markdown examples, logs, or review output. The fetch script should remain read-only; posting comments should only happen when explicitly requested.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues for `Mecheka/android-pr-agent`; external PRs are also a triage surface. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the canonical triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Use the single-context layout: root `CONTEXT.md` plus root `docs/adr/`. See `docs/agents/domain.md`.
