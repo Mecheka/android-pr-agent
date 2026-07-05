@@ -34,6 +34,7 @@ dist/
 
 # dotenv environment variable files
 .env
+android-pr-reviewer/.token-usage.jsonl
 
 # Virtual environments
 .venv
