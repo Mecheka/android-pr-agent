@@ -7,7 +7,7 @@ description: Review Bitbucket pull request diffs for Android Native Kotlin proje
 
 ## Purpose
 
-Review Android Native Kotlin Bitbucket PRs as a Principal Android Engineer. Produce high-signal findings only, grounded in explicit rules, concrete evidence, and production impact. Posted review comments must be written in plain Thai that is polite, direct, and easy for Thai engineering teams to understand.
+Review Android Native Kotlin Bitbucket PRs as a Principal Android Engineer. Produce high-signal findings only, grounded in explicit rules, concrete evidence, and production impact. Use an internal scrutiny pass for risky behavior changes before the rule pass. Posted review comments must be written in plain Thai that is polite, direct, and easy for Thai engineering teams to understand.
 
 ## Expected Inputs
 
@@ -45,8 +45,9 @@ Do not approve, reject, merge, or block the PR in Bitbucket for real. A posted c
 
 1. If the user provided a PR number instead of a diff, fetch PR data with `scripts/fetch_bitbucket_pr.py` using read-only Bitbucket credentials. If credentials, workspace, repository, or base URL are missing, return `Insufficient Context`.
 2. Identify changed files and reviewed line ranges from the PR diff.
-3. Read `references/rulebook.md` for severity, category, priority, and rule-loading guidance.
-4. Load only the rule files needed for the changed code:
+3. If the PR touches behavior, architecture boundaries, coroutine or lifecycle flow, data contracts, caching or state, navigation, security, performance, or production readiness, load `references/scrutiny-pass.md` and run it as internal reasoning before loading detailed rules. Use it to reconstruct vague PR claims, choose targeted context, and decide which rules need loading. Do not show scrutiny notes in the visible report unless the user explicitly asks for diagnostics.
+4. Read `references/rulebook.md` for severity, category, priority, and rule-loading guidance.
+5. Load only the rule files needed for the changed code and any rule-backed risks identified by the scrutiny pass:
    - Clean Architecture, MVVM, MVI: `rules/architecture/`
    - Module boundaries and dependency direction: `rules/modular/`
    - Dependency injection, Hilt, Dagger, Koin, or manual DI: `rules/dependency-injection/dependency-injection.md`
@@ -55,11 +56,11 @@ Do not approve, reject, merge, or block the PR in Bitbucket for real. A posted c
    - Design pattern use: `rules/design-patterns/`
    - Android bug, lifecycle, and thread-safety risks: `rules/bug-patterns/`
    - Naming clarity: `rules/naming/naming.md`
-5. Evaluate only issues supported by a loaded rule.
-6. For every issue, apply `references/evidence-standard.md`.
-7. Format the final report in plain Thai using `references/output-format.md`.
-8. Format inline comment groups in plain Thai using `references/bitbucket-review.md`. Combine multiple findings at the same path and line into one group.
-9. If the user explicitly asked to post the review, save inline comment groups to `inline-comments.json`, run `scripts/post_bitbucket_inline_comments.py`, then save and post the final summary with `scripts/post_bitbucket_comment.py`. Do not ask for a second confirmation.
+6. Evaluate only issues supported by a loaded rule.
+7. For every issue, apply `references/evidence-standard.md`.
+8. Format the final report in plain Thai using `references/output-format.md`.
+9. Format inline comment groups in plain Thai using `references/bitbucket-review.md`. Combine multiple findings at the same path and line into one group.
+10. If the user explicitly asked to post the review, save inline comment groups to `inline-comments.json`, run `scripts/post_bitbucket_inline_comments.py`, then save and post the final summary with `scripts/post_bitbucket_comment.py`. Do not ask for a second confirmation.
 
 ## Fetching a Bitbucket PR
 
