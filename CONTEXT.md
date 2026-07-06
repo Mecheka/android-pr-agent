@@ -36,6 +36,14 @@ _Avoid_: User comment duplicate, resolved duplicate, outdated duplicate, foreign
 The rule identifier and loaded rule context used by the reviewer to validate that a finding is supported. It is required for review discipline but is not shown in the posted review comment.
 _Avoid_: Visible Rule ID, unsupported opinion
 
+**Rule Gap**:
+A reviewer-observed risk that is not yet covered by a loaded rule, so it cannot become a visible review finding for the current PR. It may be used as input for future rulebook improvement after human review.
+_Avoid_: Unsupported finding, hidden blocker, invented rule
+
+**Rule Gap Candidate**:
+An owner-facing record of a possible rule gap observed during review. It captures the reviewed location, suspected risk, missing rule coverage, and proposed rule category, but it is not a review finding or an approved rule.
+_Avoid_: Review finding, auto-approved rule, PR blocker
+
 **Plain Thai Review Voice**:
 The Thai review style used in posted review comments: polite, direct, evidence-led, and easy for Thai engineering teams to understand. It explains the issue and impact without teaching at length or suggesting implementation fixes.
 _Avoid_: Literal English translation, verbose coaching, fix instructions
@@ -55,3 +63,7 @@ _Avoid_: PR claim, author intent, review finding
 **Accounted Claim**:
 A reconstructed claim that the reviewer has deliberately traced, down-scoped, marked as insufficient context, or ignored as noise. Every meaningful reconstructed claim should be accounted for, but only high-risk claims require deep end-to-end tracing.
 _Avoid_: Fully reviewed claim, visible finding, commit checklist item
+
+**Reviewer Setup**:
+The agent-agnostic onboarding path that prepares another user to run the Android PR reviewer skill correctly. It includes human-facing setup documentation and a minimal setup skill that may create a local `.env` file from the example template, but never fills in credentials for the user.
+_Avoid_: Codex-only setup, full installation automation, credential setup, reviewer execution

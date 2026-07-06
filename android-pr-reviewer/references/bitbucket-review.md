@@ -21,7 +21,7 @@ Use this copyable plain Thai format:
 <ผลกระทบต่อ production, correctness, maintainability หรือ performance>
 ```
 
-Keep the wording polite, direct, and easy to understand. Do not show Rule ID in the visible comment, even though every issue must still be backed by an internal Rule ID. Inline comments should be high-signal findings only, not nitpicks. Bitbucket API calls may be used to fetch PR metadata, changed files, diff, existing comments, and posting account identity when credentials are configured. Bitbucket comments may be posted only when the user explicitly asks to post. Do not approve, reject, merge, resolve comments, delete comments, create tasks, or block the PR for real.
+Keep the wording polite, direct, and easy to understand. Do not show Rule ID in the visible comment, even though every issue must still be backed by an internal Rule ID. Inline comments should be high-signal findings only, not nitpicks. Rule Gap Candidates must not be posted to Bitbucket or included in inline comment groups. Bitbucket API calls may be used to fetch PR metadata, changed files, diff, existing comments, and posting account identity when credentials are configured. Bitbucket comments may be posted only when the user explicitly asks to post. Do not approve, reject, merge, resolve comments, delete comments, create tasks, or block the PR for real.
 
 When posting inline comments, write the groups to JSON:
 

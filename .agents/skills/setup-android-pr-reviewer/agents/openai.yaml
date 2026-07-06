@@ -1,0 +1,4 @@
+interface:
+  display_name: "Setup Android PR Reviewer"
+  short_description: "เตรียมไฟล์ .env สำหรับ Android PR Reviewer"
+  default_prompt: "Use $setup-android-pr-reviewer to prepare the Android PR reviewer .env file."

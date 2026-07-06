@@ -44,3 +44,7 @@ Prefer the higher-priority rule. If two rules have the same priority and lead to
 ## Comment Standard
 
 Only comment when a loaded rule supports the issue. Combine multiple issues at the same location into one inline comment. Do not include suggested code or implementation fixes.
+
+## Rule Gap Boundary
+
+Risks that are not covered by an approved loaded rule are Rule Gap Candidates, not review findings. Do not create comments, verdict changes, or Bitbucket posts from them. Only scan for Rule Gap Candidates when the user explicitly asks for Rule Gap Scan, rulebook audit, or rule improvement candidates; use `references/rule-gap-scan.md` for that output.

@@ -37,3 +37,5 @@ If a section has no items, write `ไม่มี`.
 Keep summaries concise. Inline comments must be copyable into Bitbucket PR comments and must not contain patch snippets or implementation instructions. Do not show Rule ID or token usage in this visible report, even though every finding must still be backed by an internal Rule ID.
 
 When Bitbucket inline comments are posted through the API, do not duplicate every successfully posted inline comment in the general PR summary. Replace the `คอมเมนต์รายบรรทัด` section with a short count of posted inline comments, and include only unanchored findings or inline posting failures that need to be visible in the summary.
+
+Do not include Rule Gap Candidates in this visible review format. When Rule Gap Scan is explicitly enabled, return Rule Gap Candidates separately in Codex chat using `references/rule-gap-scan.md`.

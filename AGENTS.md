@@ -39,6 +39,10 @@ Use `android-pr-reviewer/.env.example` as the template for local credentials. Ke
 
 ## Agent skills
 
+### Android PR reviewer
+
+Use `android-pr-reviewer/README.md` as the human-facing setup guide for any agent runtime. Use `.agents/skills/setup-android-pr-reviewer/SKILL.md` only to create `android-pr-reviewer/.env` from `.env.example` when the `.env` file is missing; never overwrite an existing `.env` or fill in credentials for the user.
+
 ### Issue tracker
 
 Issues live in GitHub Issues for `Mecheka/android-pr-agent`; external PRs are also a triage surface. See `docs/agents/issue-tracker.md`.

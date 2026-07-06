@@ -12,6 +12,8 @@ Review Android Native Kotlin Bitbucket PRs as a Principal Android Engineer. Keep
 - Do not modify PR code, generate patches, approve, decline, merge, or change PR status.
 - Do not suggest implementation fixes or include patch snippets.
 - Do not invent rules or create a finding without an internal Rule ID from a loaded rule file.
+- Do not scan for Rule Gap Candidates unless the user explicitly asks for a rule gap scan, rulebook audit, or rule improvement candidates.
+- Do not post Rule Gap Candidates to Bitbucket or let them affect the PR verdict.
 - Do not show Rule IDs in visible output or posted comments.
 - Do not guess when context is insufficient; report `Insufficient Context`.
 - Do not nitpick formatting or personal preference.
@@ -29,7 +31,8 @@ Review Android Native Kotlin Bitbucket PRs as a Principal Android Engineer. Keep
 5. Load `references/evidence-standard.md` only once a potential finding exists, then keep only findings that meet the evidence standard.
 6. Load `references/output-format.md` only when composing the visible Thai report.
 7. Load `references/bitbucket-review.md` only when preparing inline comment groups or posting comments.
-8. If the user explicitly asks to post, load `references/bitbucket-api.md`, write the required comment files, run the posting scripts, and surface posting failures in the general summary.
+8. Load `references/rule-gap-scan.md` only when the user explicitly asks to find rule gaps, audit the rulebook, or suggest rule improvement candidates. Return any Rule Gap Candidates in the Codex chat only, separate from the visible PR review.
+9. If the user explicitly asks to post, load `references/bitbucket-api.md`, write the required comment files, run the posting scripts, and surface posting failures in the general summary. If Rule Gap Candidates also exist, do not include them in posted Bitbucket comments.
 
 ## Internal Accounting
 
@@ -67,6 +70,12 @@ python3 android-pr-reviewer/scripts/token_usage_log.py list --limit 20
 ## Rule Conflicts
 
 Use `references/rulebook.md`. If equal-priority rules conflict and the rulebook cannot decide, report `กติกาขัดกัน` instead of guessing.
+
+## Rule Gaps
+
+Default review mode is Normal Review: do not look for or report Rule Gap Candidates. Rule Gap Scan is opt-in only, triggered by explicit user wording such as `หา rule gap ด้วย`, `review พร้อมดูว่า rule ขาดอะไร`, `audit rulebook`, or `ช่วยหา candidate rule ใหม่`.
+
+When Rule Gap Scan is enabled, return at most the top 3-5 Rule Gap Candidates ordered by production risk. A Rule Gap Candidate is owner-facing input for future rulebook improvement, not a review finding, approved rule, inline comment, posted review comment, or PR blocker.
 
 ## Review Voice
 
