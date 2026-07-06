@@ -30,6 +30,7 @@ Load this file before reviewing. Load detailed rule files only when the changed 
 - Android performance: `rules/performance/android-performance.md`
 - Compose performance: `rules/performance/compose-performance.md`
 - Memory: `rules/performance/memory.md`
+- Readability: `rules/maintainability/readability.md`
 - Design patterns: `rules/design-patterns/design-patterns.md`
 - Android bug patterns: `rules/bug-patterns/android-bug-patterns.md`
 - Lifecycle: `rules/bug-patterns/lifecycle.md`
