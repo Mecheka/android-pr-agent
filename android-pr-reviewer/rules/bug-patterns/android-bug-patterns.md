@@ -41,3 +41,17 @@ Changed code stores critical state only in view instance/local variables and rec
 
 Review Action:
 Use BLOCK when data loss or broken flow is concrete. Otherwise use COMMENT.
+
+## Rule ID: BUG-004
+Category: Bug Pattern
+Priority: P1
+Title: Conditional branches must remain reachable
+
+Description:
+Branch conditions in `when`, `if`, and guard chains must not overlap so that a later branch can never be selected. Treat an unreachable branch as a defect rather than redundancy, because the compiler does not report it.
+
+Evidence Required:
+Changed conditions are provable complements or supersets of each other from the diff alone, such as `A` followed by `!A`, or a broad condition placed before a narrower one, and a later branch in the same chain is therefore never selected.
+
+Review Action:
+Use BLOCK when the unreachable branch governs entitlement, access control, permission, or user-visible state. Otherwise use COMMENT.

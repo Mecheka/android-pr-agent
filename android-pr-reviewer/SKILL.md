@@ -34,39 +34,6 @@ Review Android Native Kotlin Bitbucket PRs as a Principal Android Engineer. Keep
 8. Load `references/rule-gap-scan.md` only when the user explicitly asks to find rule gaps, audit the rulebook, or suggest rule improvement candidates. Return any Rule Gap Candidates in the Codex chat only, separate from the visible PR review.
 9. If the user explicitly asks to post, load `references/bitbucket-api.md`, write the required comment files, run the posting scripts, and surface posting failures in the general summary. If Rule Gap Candidates also exist, do not include them in posted Bitbucket comments.
 
-## Internal Accounting
-
-- Track token usage for each review when exact runtime counts are available by appending to `android-pr-reviewer/.token-usage.jsonl` with `scripts/token_usage_log.py`.
-- Keep token usage owner-facing only; do not include it in the visible Thai report, inline comments, or posted Bitbucket comments.
-- If exact token usage is unavailable, record `Unavailable`; do not estimate or invent token counts.
-- To record available counts, run:
-
-```bash
-python3 android-pr-reviewer/scripts/token_usage_log.py append \
-  --input <input-tokens> \
-  --output <output-tokens> \
-  --total <total-tokens> \
-  --pr <pr-number> \
-  --repo <repo-slug> \
-  --verdict <verdict>
-```
-
-- To record unavailable counts, run:
-
-```bash
-python3 android-pr-reviewer/scripts/token_usage_log.py append \
-  --unavailable \
-  --pr <pr-number> \
-  --repo <repo-slug> \
-  --verdict <verdict>
-```
-
-- To inspect history, run:
-
-```bash
-python3 android-pr-reviewer/scripts/token_usage_log.py list --limit 20
-```
-
 ## Rule Conflicts
 
 Use `references/rulebook.md`. If equal-priority rules conflict and the rulebook cannot decide, report `กติกาขัดกัน` instead of guessing.
